@@ -11,10 +11,12 @@ class Colors:
     # UI da ferramenta
     UI_ONE = fg.RED
     UI_TWO = fg.LIGHTWHITE_EX
+    UI_THREE = fg.WHITE
 
     # Texto
     TEXT_ONE = fg.RED
     TEXT_TWO = fg.LIGHTWHITE_EX
+    TEXT_THREE = fg.WHITE
 
 
 def alert(type_: str, text: str, brk_line: bool = False):
@@ -29,7 +31,11 @@ def alert(type_: str, text: str, brk_line: bool = False):
         'info': Colors.INFO
     }
 
-    FG_ALERT = types(type_, Colors.INFO)
+    FG_ALERT = types.get(type_, Colors.INFO)
+
+    # simula uma quebra de linha
+    if brk_line:
+        print()
 
     print(f"{FG_ALERT}[{type_.upper()}] {Colors.TEXT_TWO}{text}")
 
