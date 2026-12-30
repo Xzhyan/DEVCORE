@@ -39,3 +39,15 @@ def alert(type_: str, text: str, brk_line: bool = False):
 
     print(f"{FG_ALERT}[{type_.upper()}] {Colors.TEXT_TWO}{text}")
 
+
+def list_commands(name: str, cmds: dict):
+    """Lista de forma organizada e visual os comandos passados em (cmds)"""
+
+    print(f'\n {Colors.UI_ONE}┏━( {Colors.TEXT_TWO}{name} {Colors.UI_ONE})━┓')
+
+    for cmd, data in cmds.items():
+        print(f' {Colors.UI_ONE}┣┳» {Colors.SUCCESS}{cmd}')
+        print(f' {Colors.UI_ONE}┃┣━ {Colors.TEXT_THREE}desc: {Colors.TEXT_TWO}{data['desc']}')
+        print(f' {Colors.UI_ONE}┃┗━ {Colors.TEXT_THREE}usage: {Colors.TEXT_TWO}{data['usage']}')
+
+    print(f' {Colors.UI_ONE}┗━•')
