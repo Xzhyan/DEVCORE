@@ -25,7 +25,7 @@ def read_json(json_path: Path) -> dict:
 
 
 def write_json(json_path: Path, data: dict):
-    """Faz a leitura de um arquivo .json"""
+    """Escreve dados em um arquivo .json"""
 
     try:
         with open(json_path, 'w', encoding='utf-8') as file:

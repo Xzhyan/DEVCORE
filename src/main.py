@@ -1,6 +1,9 @@
 # commands
 from commands.dispatch import dispatch
 
+# core
+from core.dependencies import check_all
+
 # utils
 from utils.system import clear, set_title, shutdown
 
@@ -10,7 +13,8 @@ from ui.banners import Banners
 
 class Main:
     def __init__(self):
-        pass
+        # verifica as dependências
+        check_all()
 
     def startup(self):
         clear()

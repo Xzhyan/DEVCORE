@@ -1,6 +1,6 @@
 
 # utils
-from utils.system import clear
+from utils.system import clear, shutdown
 
 # ui
 from ui.console import list_commands
@@ -16,7 +16,7 @@ DEFAULT_CMDS = {
     'exit': {
         'desc': "finaliza a ferramenta",
         'usage': "exit",
-        'handler': help
+        'handler': shutdown
     },
     'help': {
         'desc': "exibe o menu de ajuda da ferramenta",

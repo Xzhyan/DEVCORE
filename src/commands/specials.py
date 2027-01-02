@@ -1,4 +1,9 @@
 
+# core
+from core.constants import SHORTS_JSON
+
+# utils
+from utils.system import write_json, read_json
 
 
 class Short:
@@ -22,6 +27,7 @@ class Short:
         }
 
     def add(self):
+        """Adiciona atalhos"""
         pass
 
     def remove(self):
