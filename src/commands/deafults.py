@@ -9,7 +9,7 @@ from ui.console import list_commands
 def help():
     """Comando de ajuda da ferramenta"""
 
-    list_commands('Nome', DEFAULT_CMDS)
+    list_commands('Comandos básicos', DEFAULT_CMDS)
 
 
 DEFAULT_CMDS = {

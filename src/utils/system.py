@@ -1,8 +1,44 @@
 import sys
 import subprocess
+import json
+from pathlib import Path
 
 # ui
 from ui import alert, Colors
+
+
+def read_json(json_path: Path) -> dict:
+    """Faz a leitura de um arquivo .json"""
+
+    try:
+        with open(json_path, 'r', encoding='utf-8') as file:
+            return json.load(file)
+
+    except FileNotFoundError as e:
+        alert('error', f"aquivo não encontrado: {e}")
+
+    except json.JSONDecodeError as e:
+        alert('error', f"json inválido: {e}")
+
+    except OSError as e:
+        alert('error', f"erro ao acessar o arquivo: {e}")
+
+
+def write_json(json_path: Path, data: dict):
+    """Faz a leitura de um arquivo .json"""
+
+    try:
+        with open(json_path, 'w', encoding='utf-8') as file:
+            json.dump(data, file, indent=4, ensure_ascii=False)
+
+    except FileNotFoundError as e:
+        alert('error', f"aquivo não encontrado: {e}")
+
+    except json.JSONDecodeError as e:
+        alert('error', f"json inválido: {e}")
+
+    except OSError as e:
+        alert('error', f"erro ao acessar o arquivo: {e}")
 
 
 def entry(normalize: bool = True) -> list:
